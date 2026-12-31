@@ -113,6 +113,29 @@ Or, with the [GitHub CLI](https://cli.github.com): `gh repo create daily-games-h
 
 ---
 
+## Deploying to GitHub Pages (free, no extra account)
+
+The repo includes `.github/workflows/deploy-pages.yml`, which builds and publishes the site on every push to `main`.
+
+**One-time setup**
+
+1. On GitHub, open the repo, then go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Push to `main`, or open the **Actions** tab and run **Deploy to GitHub Pages** manually.
+
+The site goes live at `https://<your-username>.github.io/<repo-name>/`. The workflow sets the right base path from the repo name automatically.
+
+### Other free hosts
+
+The site is a static build (`npm run build` creates `dist/`), so it also runs on:
+
+- **Netlify:** import the GitHub repo at app.netlify.com. Build command `npm run build`, publish directory `dist`.
+- **Cloudflare Pages:** import the repo at dash.cloudflare.com → Workers & Pages. Framework preset **Vite**, output `dist`.
+
+These hosts serve from the domain root, so no `BASE_PATH` is needed.
+
+---
+
 ## Deploying to Vercel
 
 ### Option A: Import from GitHub (recommended)
